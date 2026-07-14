@@ -4,24 +4,24 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-embassy-executor = { version = "0.9.0", features = [
-    "arch-cortex-m", 
-    "executor-thread", 
-    "executor-interrupt", 
+embassy-executor = { version = "0.10.0", features = [
+    "platform-cortex-m",
+    "executor-thread",
+    "executor-interrupt",
     {% if defmt -%}
     "defmt",
     {%- endif %}
 ] }
-embassy-rp = { version = "0.9.0", features = [
-    "unstable-pac", 
-    "time-driver", 
-    "critical-section-impl", 
+embassy-rp = { version = "0.10.0", features = [
+    "unstable-pac",
+    "time-driver",
+    "critical-section-impl",
     "rp2040",
     {% if defmt -%}
     "defmt",
     {%- endif %}
 ]}
-embassy-time = { version = "0.5.0", features = [
+embassy-time = { version = "0.5.1", features = [
     {% if defmt -%}
     "defmt-timestamp-uptime",
     "defmt",
@@ -42,14 +42,31 @@ defmt-rtt = "1.1.0"
 
 panic-probe = { version = "1.0.0", features = ["print-defmt"] }
 {% else -%}
+log = "0.4"
 panic-halt = "1.0.0"
 {% endif -%}
 
 {% if defmt -%}
-cyw43 = { version = "0.6.0", features = ["defmt", "firmware-logs"] }
-cyw43-pio = { version = "0.9.0", features = ["defmt"] }
+cyw43 = { version = "0.7.0", features = ["defmt", "firmware-logs"] }
+cyw43-pio = { version = "0.10.0", features = ["defmt"] }
 {% else -%}
-cyw43 = { version = "0.6.0", features = ["firmware-logs"] }
-cyw43-pio = { version = "0.9.0", features = [] }
+cyw43 = { version = "0.7.0", features = ["firmware-logs"] }
+cyw43-pio = { version = "0.10.0", features = [] }
 {% endif -%}
+
+embassy-net = { version = "0.9.1", features = [
+    "icmp",
+    "tcp",
+    "udp",
+    "raw",
+    "dhcpv4",
+    "medium-ethernet",
+    "dns",
+    "proto-ipv4",
+    "proto-ipv6",
+    "multicast",
+     {% if defmt -%}
+    "defmt",
+    {%- endif %}
+] }
 
